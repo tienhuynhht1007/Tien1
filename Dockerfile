@@ -1,5 +1,5 @@
 # ---------- Stage 1: build React client ----------
-FROM node:20-slim AS client-build
+FROM node:22-slim AS client-build
 WORKDIR /client
 COPY client/package*.json ./
 RUN npm ci
@@ -7,7 +7,7 @@ COPY client/ ./
 RUN npm run build
 
 # ---------- Stage 2: Node server + static client ----------
-FROM node:20-slim
+FROM node:22-slim
 ENV NODE_ENV=production PORT=3001
 WORKDIR /app/server
 
