@@ -1,0 +1,24 @@
+{
+  "name": "vdu-server",
+  "version": "1.0.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "seed-users": "node scripts/seed-users.js",
+    "test:expr": "node scripts/test-expr.js",
+    "test:forms": "node scripts/test-form-config.js",
+    "test:report": "node scripts/test-report-engine.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "msnodesqlv8": "^6.3.0",
+    "mssql": "^12.8.4"
+  }
+}

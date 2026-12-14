@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: vdu-backend
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm ci --omit=dev --ignore-scripts
+    startCommand: node src/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DB_AUTH
+        value: sql
+      - key: DB_ENCRYPT
+        value: "false"
+      - key: JWT_EXPIRES
+        value: 8h
+      - key: DB_SERVER        # host Somee, vd: VDU.mssql.somee.com
+        sync: false
+      - key: DB_PORT
+        value: "1433"
+      - key: DB_NAME          # tên database Somee cấp
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGIN      # URL Vercel, vd: https://vdu.vercel.app
+        sync: false
